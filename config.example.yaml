@@ -1,0 +1,173 @@
+# =============================================================================
+# config.example.yaml — Cấu hình mẫu cho Voice Translator
+# =============================================================================
+# SAO CHÉP file này thành config.yaml rồi chỉnh lại cho phù hợp máy của bạn.
+# Chạy: python main.py --list-devices  để xem tên thiết bị audio trên máy.
+# =============================================================================
+
+# --- Cài đặt Audio ---
+audio:
+  # Tên thiết bị microphone thật (tìm bằng --list-devices)
+  # Ví dụ: "Microphone (Realtek HD Audio Mic input)"
+  input_device: null        # null = dùng thiết bị mặc định của hệ thống
+
+  # Tên device/bus nhận giọng đã dịch từ Pipeline A.
+  # Khuyến nghị dùng VoiceMeeter AUX Input, tách khỏi system-audio loopback.
+  # Sau khi cài VoiceMeeter: chạy --list-devices để tìm đúng tên.
+  output_device: null       # null = dùng thiết bị mặc định của hệ thống
+
+  # Thiết bị output mang system audio để bắt qua WASAPI loopback (Pipeline B).
+  # App nào phát audio vào device này cũng được xử lý; null = Windows default output.
+  loopback_device: null
+
+  # Tai nghe/loa thật để nghe bản dịch tiếng Việt của Pipeline B.
+  headphones_device: null
+
+  # Tần số lấy mẫu thu âm từ mic (Hz). Whisper yêu cầu 16000 Hz.
+  sample_rate: 16000
+
+  # Số kênh âm thanh (1 = mono, 2 = stereo). STT thường cần mono.
+  channels: 1
+
+  # Kích thước mỗi chunk audio tính theo millisecond (30ms là chuẩn cho VAD)
+  chunk_ms: 30
+
+# --- Cài đặt VAD ---
+vad:
+  # Ngưỡng im lặng để cắt câu (giây). Giá trị nhỏ → cắt nhanh hơn nhưng dễ ngắt câu.
+  # Khuyến nghị: 0.6–1.0 giây
+  silence_threshold_sec: 0.8
+
+  # Ngưỡng xác suất VAD (0.0–1.0). Cao hơn → chặt hơn, ít nhận noise.
+  vad_threshold: 0.5
+
+  # Thời gian tối đa 1 cụm nói (giây), tránh cụm quá dài gây trễ
+  max_utterance_sec: 10.0
+
+  # Bỏ qua cụm nói quá ngắn (thường là noise/hơi thở), tránh STT hallucination
+  min_utterance_sec: 0.45
+
+# --- Cài đặt STT ---
+stt:
+  # Provider hiện dùng: "faster_whisper" | "openai_api" (cần API key)
+  provider: faster_whisper
+
+  # Cấu hình faster-whisper (chỉ áp dụng khi provider = faster_whisper)
+  faster_whisper:
+    # Kích thước model: tiny | base | small | medium | large-v2 | large-v3
+    # RTX 3060: ưu tiên "medium" để tăng độ chính xác tiếng Việt
+    model_size: medium
+
+    # Thiết bị chạy model: "cuda" (GPU, nhanh) hoặc "cpu"
+    device: cuda
+
+    # Kiểu tính toán: "float16" (GPU, tiết kiệm VRAM) hoặc "int8" (CPU)
+    compute_type: float16
+
+    # Ngôn ngữ nguồn mặc định khi nhận từ mic của user
+    language: vi
+
+    # Beam search giúp tăng độ chính xác so với greedy decode
+    beam_size: 5
+
+    # Bật VAD filter nội bộ của faster-whisper để lọc thêm nhiễu
+    vad_filter: true
+
+# --- Sửa lỗi STT theo ngữ cảnh (không dùng bảng thay thế chuỗi cứng) ---
+correction:
+  # Chỉ bật sau khi đã tải GGUF Qwen2.5-1.5B-Instruct Q4_K_M về model_path.
+  enabled: false
+  provider: local_llm
+  model_path: models/qwen2.5-1.5b-instruct-q4_k_m.gguf
+  n_gpu_layers: -1
+  n_ctx: 1024
+  max_context_utterances: 5
+  max_tokens: 96
+  # conservative: chỉ sửa lỗi rõ ràng; balanced: sửa chủ động hơn.
+  confidence_mode: conservative
+  # Thuật ngữ/tên riêng hợp lệ, luôn giữ nguyên chính tả nếu có trong transcript.
+  vocabulary_hints: []
+  # TODO: Thêm thuật ngữ tiếng Anh đã xác nhận khi Pipeline B hay nhận sai tên riêng.
+  vocabulary_hints_en: []
+
+# --- Guard realtime của Pipeline A ---
+pipeline:
+  # Bật/tắt từng chiều độc lập.
+  enable_pipeline_a: true
+  enable_pipeline_b: false
+  hold_next_utterance_sec: 1.2
+  min_translate_utterance_sec: 0.7
+  short_related_repeat_max_sec: 1.0
+  dedupe_enabled: true
+  dedupe_similarity_threshold: 0.88
+  dedupe_window_sec: 6.0
+
+# Mã ngôn ngữ chuẩn dùng chung; provider tự map sang Whisper/NLLB tương ứng.
+pipeline_a:
+  source_lang: vi
+  target_lang: en
+
+pipeline_b:
+  source_lang: en
+  target_lang: vi
+
+# --- Phụ đề / test solo ---
+subtitles:
+  enabled: true
+  # true: Pipeline A vẫn TTS để đo latency nhưng không phát ra VoiceMeeter.
+  # Dùng khi test một mình để không tạo loop Pipeline A -> Pipeline B.
+  mute_playback_a: true
+  # Pipeline B có thể tiếp tục phát ra tai nghe thật vì không quay vào loopback.
+  mute_playback_b: false
+
+# --- Cài đặt dịch thuật ---
+translate:
+  # Provider hiện dùng: "nllb" | "gpt_api" | "deepl_api"
+  provider: nllb
+
+  # Cấu hình NLLB (chỉ áp dụng khi provider = nllb)
+  nllb:
+    # Model: "facebook/nllb-200-distilled-600M" (nhẹ) hoặc "facebook/nllb-200-distilled-1.3B"
+    model_name: facebook/nllb-200-distilled-600M
+    device: cuda
+    max_new_tokens: 256
+    num_beams: 2
+    repetition_penalty: 1.1
+
+  # Chiều dịch cho Pipeline A (mic user → app gọi video)
+  # Dùng mã chuẩn ngắn gọn; provider tự map sang mã riêng.
+  source_lang: vi
+  target_lang: en
+
+# --- Cài đặt TTS ---
+tts:
+  # Provider hiện dùng: "edge_tts" | "piper" | "elevenlabs_api"
+  provider: edge_tts
+
+  # Cấu hình edge-tts
+  edge_tts:
+    # Giọng đọc tiếng Anh cho Pipeline A
+    # Xem danh sách: python -c "import asyncio, edge_tts; asyncio.run(edge_tts.list_voices())"
+    voice_en: en-US-JennyNeural
+
+    # Giọng đọc tiếng Việt cho Pipeline B
+    voice_vi: vi-VN-HoaiMyNeural
+
+    # Tốc độ đọc: +0% = bình thường, +10% = nhanh hơn 10%
+    rate: "+10%"
+
+  # Điều khiển TTS từng chiều, độc lập với subtitles.mute_playback_*.
+  pipeline_a:
+    synthesize: true
+    play_audio: true
+  pipeline_b:
+    synthesize: true
+    play_audio: true
+
+# --- Cài đặt Logging ---
+logging:
+  # Mức log: DEBUG | INFO | WARNING | ERROR
+  level: INFO
+
+  # Có log latency từng bước ra console không?
+  log_latency: true

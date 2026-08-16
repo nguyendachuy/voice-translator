@@ -1,0 +1,45 @@
+# =============================================================================
+# Real-time Voice Translator — Danh sách thư viện cần cài
+# =============================================================================
+# Cài bằng lệnh: pip install -r requirements.txt
+#
+# LƯU Ý:
+# - KHÔNG cài torch bằng dòng thường trong requirements vì dễ dính bản CPU-only.
+# - Cài thủ công trước theo hướng dẫn trong docs/PROJECT_SPEC.md
+#   Ví dụ (CUDA 12.8): pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+# =============================================================================
+
+# --- Audio I/O ---
+sounddevice>=0.4.6          # Đọc/ghi audio từ thiết bị thật qua PortAudio
+pyaudiowpatch>=0.2.12.6     # WASAPI loopback Windows cho Pipeline B
+numpy>=1.24.0               # Xử lý mảng số cho audio buffer
+scipy>=1.11.0               # Resample audio (thay đổi sample rate)
+
+# --- VAD (Voice Activity Detection) ---
+silero-vad>=5.1.0           # Silero VAD - phát hiện giọng nói/im lặng, chạy local
+
+# --- STT (Speech-to-Text) ---
+faster-whisper>=1.0.0       # faster-whisper: nhanh hơn Whisper gốc nhờ CTranslate2
+# torch và torchaudio cài riêng (xem ghi chú ở trên)
+
+# --- Dịch văn bản ---
+transformers>=4.40.0        # Hugging Face Transformers — dùng cho NLLB-200
+sentencepiece>=0.1.99       # Tokenizer cho NLLB
+accelerate>=0.29.0          # Tăng tốc load model lên GPU
+
+# --- TTS (Text-to-Speech) ---
+edge-tts>=6.1.9             # edge-tts: dùng Microsoft Edge TTS miễn phí qua mạng
+soundfile>=0.12.1           # Decode MP3 output từ edge-tts sang PCM
+
+# --- Cấu hình ---
+pyyaml>=6.0.1               # Đọc file config.yaml
+python-dotenv>=1.0.0        # Đọc API key từ file .env
+
+# --- Tiện ích ---
+colorlog>=6.7.0             # Log màu sắc dễ đọc hơn
+jiwer>=3.0.3                # Tính WER cho bộ self-test STT
+pytest>=8.0.0               # Chạy unit/scenario test
+
+# --- Context-aware ASR Correction ---
+llama-cpp-python>=0.3.0     # Chạy Qwen2.5-1.5B-Instruct GGUF local
+openai>=1.0.0               # Provider correction paid, chỉ dùng khi được cấu hình

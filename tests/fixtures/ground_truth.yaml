@@ -1,0 +1,27 @@
+sample_vi_01.wav:
+  source_lang: vi
+  text: "Xin chào, hôm nay bạn khỏe không?"
+
+sample_vi_02.wav:
+  source_lang: vi
+  text: "Cảm ơn bạn đã dành thời gian cho buổi họp hôm nay."
+
+sample_en_01.wav:
+  source_lang: en
+  text: "Hello, can you hear me clearly?"
+
+sample_en_02.wav:
+  source_lang: en
+  text: "Please review the deployment checklist before the meeting."
+
+sample_en_03.wav:
+  source_lang: en
+  text: "The customer can hear the translated message clearly."
+
+sample_en_04.wav:
+  source_lang: en
+  text: "We need to investigate the database performance issue."
+
+silence_noise.wav:
+  source_lang: vi
+  text: null

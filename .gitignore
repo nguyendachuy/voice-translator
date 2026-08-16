@@ -1,0 +1,38 @@
+# Môi trường Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# Config thật (chỉ commit file .example)
+config.yaml
+
+# API keys
+.env
+
+# Model AI (tải về khi chạy, không commit)
+models/
+*.bin
+*.safetensors
+*.pt
+*.ckpt
+
+# Log
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store

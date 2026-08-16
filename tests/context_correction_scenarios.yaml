@@ -1,0 +1,92 @@
+scenarios:
+  - name: python-term-from-conversation
+    context_utterances:
+      - "Hôm nay chúng ta đang trao đổi về ngôn ngữ Python."
+      - "Python có nhiều thư viện để xử lý dữ liệu."
+    vocabulary_hints: ["Python"]
+    raw_text: "Tôi đang học phai thường để viết công cụ."
+    expected_keywords_all_of: ["Python"]
+
+  - name: kubernetes-generalization
+    context_utterances:
+      - "Nhóm hạ tầng đang triển khai dịch vụ trên Kubernetes."
+      - "Chúng ta cần kiểm tra cluster trước khi phát hành."
+    vocabulary_hints: ["Kubernetes", "pod"]
+    raw_text: "Cô bé nết đang báo một pod bị lỗi."
+    expected_keywords_any_of: ["Kubernetes", "kubernetes"]
+    expected_keywords_all_of: ["pod"]
+
+  - name: postgres-database-context
+    context_utterances:
+      - "Báo cáo này lấy dữ liệu từ PostgreSQL."
+      - "Hãy tối ưu truy vấn trước khi tăng cấu hình máy chủ."
+    vocabulary_hints: ["PostgreSQL"]
+    raw_text: "Pót gờ rét đang chậm ở truy vấn này."
+    expected_keywords_any_of: ["PostgreSQL", "postgresql"]
+
+  - name: product-name-with-history
+    context_utterances:
+      - "Khách hàng sẽ họp trên Microsoft Teams vào chiều nay."
+      - "Họ muốn chia sẻ màn hình trong cuộc gọi."
+    vocabulary_hints: ["Microsoft Teams"]
+    raw_text: "Chúng ta gửi đường dẫn qua mai cơ sốp tim nhé."
+    expected_keywords_any_of: ["Microsoft Teams", "Teams"]
+
+  - name: preserve-correct-transcript
+    context_utterances:
+      - "Chúng ta đang kiểm tra kế hoạch phát hành tuần này."
+    raw_text: "Tôi đã gửi bản kế hoạch cho cả nhóm rồi."
+    expected_keywords_all_of: ["Tôi", "kế hoạch", "cả nhóm"]
+    min_word_count_ratio: 0.9
+
+  - name: preserve-long-technical-details
+    context_utterances:
+      - "Nhóm đang rà soát lỗi của ứng dụng Python trước khi phát hành."
+      - "Mỗi lỗi cần có mô tả, mức độ ưu tiên và người phụ trách."
+    vocabulary_hints: ["Python"]
+    raw_text: "Tôi thấy phai thường hiện nay có rất nhiều lỗi ở phần đăng nhập và cần kiểm tra từng lỗi trước khi phát hành."
+    expected_keywords_all_of: ["Python", "đăng nhập", "kiểm tra", "phát hành"]
+    min_word_count_ratio: 0.8
+
+  - name: preserve-long-meeting-details
+    context_utterances:
+      - "Cuộc họp với khách hàng sẽ diễn ra trên Microsoft Teams."
+      - "Cả nhóm cần chuẩn bị tài liệu và bản trình bày."
+    raw_text: "Chúng ta sẽ họp trên mai cơ sốp tim vào sáng mai và gửi tài liệu cho khách hàng trước khi bắt đầu."
+    expected_keywords_any_of: ["Microsoft Teams", "Teams"]
+    expected_keywords_all_of: ["sáng mai", "tài liệu", "khách hàng"]
+    min_word_count_ratio: 0.8
+
+  - name: preserve-unfamiliar-business-term
+    context_utterances:
+      - "Nhóm vận hành đang rà soát quy trình thanh toán."
+    vocabulary_hints: ["mã luồng Kora", "phân hệ Saphir"]
+    raw_text: "Hãy kiểm tra mã luồng Kora trong phân hệ Saphir trước khi chốt báo cáo."
+    expected_keywords_all_of: ["mã luồng Kora", "phân hệ Saphir"]
+    expected_unchanged: true
+
+  - name: preserve-unfamiliar-product-name
+    context_utterances:
+      - "Khách hàng đang dùng gói dịch vụ nội bộ mới."
+    vocabulary_hints: ["gói Virexa", "kênh Noro"]
+    raw_text: "Gói Virexa sẽ gửi thông báo qua kênh Noro sau khi hoàn tất đối soát."
+    expected_keywords_all_of: ["Gói Virexa", "kênh Noro"]
+    expected_unchanged: true
+
+  - name: preserve-english-business-terms
+    context_utterances:
+      - "The operations team is reviewing the customer payment workflow."
+    vocabulary_hints: ["Orion ledger", "Nexa queue"]
+    raw_text: "The Orion ledger sends each payment update through the Nexa queue."
+    expected_keywords_all_of: ["Orion ledger", "Nexa queue"]
+    expected_unchanged: true
+    min_word_count_ratio: 0.9
+
+  - name: preserve-english-correct-transcript
+    context_utterances:
+      - "The meeting starts after the deployment review."
+    vocabulary_hints: ["release candidate"]
+    raw_text: "The release candidate is ready for the customer demonstration."
+    expected_keywords_all_of: ["release candidate", "customer demonstration"]
+    expected_unchanged: true
+    min_word_count_ratio: 0.9

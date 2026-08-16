@@ -1,0 +1,24 @@
+10:14:28 [INFO] src.config.loader: Đã load config từ: D:\Projects\AI\voice-translator\config.yaml
+10:14:28 [INFO] __main__: Voice Translator khởi động...
+10:14:28 [INFO] src.pipeline.pipeline_a: ============================================================
+10:14:28 [INFO] src.pipeline.pipeline_a: Pipeline A khởi động: VI (mic) → EN (VoiceMeeter)
+10:14:28 [INFO] src.pipeline.pipeline_a:   Input device : mặc định hệ thống
+10:14:28 [INFO] src.pipeline.pipeline_a:   Output device: mặc định hệ thống
+10:14:28 [INFO] src.pipeline.pipeline_a:   Silence cut  : 0.8s
+10:14:28 [INFO] src.pipeline.pipeline_a: ============================================================
+10:14:28 [INFO] src.pipeline.pipeline_a: Đang load các model AI... (lần đầu có thể mất vài phút)
+10:14:29 [INFO] src.stt.faster_whisper_provider: Đang load faster-whisper model 'medium' trên cuda (float16)...
+10:14:31 [INFO] src.stt.faster_whisper_provider: faster-whisper model sẵn sàng (load mất 2.7s)
+10:14:33 [INFO] src.translate.nllb_provider: Đang load NLLB model 'facebook/nllb-200-distilled-600M' trên cuda...
+`torch_dtype` is deprecated! Use `dtype` instead!
+10:14:38 [INFO] src.translate.nllb_provider: NLLB model sẵn sàng (load mất 5.0s)
+10:14:38 [INFO] src.stt.context_reviewer: Đang load STT context reviewer model 'bmd1905/vietnamese-correction-v2' trên cuda...
+10:14:41 [INFO] src.stt.context_reviewer: STT context reviewer model đã sẵn sàng
+10:14:41 [INFO] src.pipeline.pipeline_a: Tất cả model đã sẵn sàng!
+10:14:41 [INFO] src.audio.capture: MicCapture khởi tạo: thiết bị='Microphone (Logi C310 HD WebCam', device_sr=44100Hz, target_sr=16000Hz, chunk=30ms (480 frames)
+10:14:41 [INFO] src.audio.output: AudioPlayer khởi tạo: thiết bị='LG ULTRAWIDE (NVIDIA High Defin', device_sr=44100Hz, channels=2
+10:14:41 [INFO] src.audio.capture: Input device hỗ trợ 16000Hz trực tiếp — bỏ qua bước resample trong callback.
+10:14:41 [INFO] src.audio.capture: Bắt đầu stream microphone...
+10:14:41 [INFO] src.pipeline.pipeline_a: Pipeline A đang chạy. Nhấn Ctrl+C để dừng.
+
+10:14:41 [INFO] src.vad.silero_vad: Đang load Silero VAD model...
